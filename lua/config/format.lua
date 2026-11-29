@@ -1,6 +1,16 @@
 -- lua/config/format.lua
 -- ����-������ �� ����  –  Conform.nvim wraps every tool behind one API
 -- https://github.com/stevearc/conform.nvim
+-- Homebrew installs tools outside the default $PATH of GUI-launched Neovim on
+-- macOS, so use its absolute path there; on Linux the tools are in /usr/bin or
+-- /usr/local/bin, which are always on $PATH
+local function system_tool(name)
+  if vim.fn.has("mac") == 1 then
+    return "/opt/homebrew/bin/" .. name
+  end
+  return name
+end
+
 require("conform").setup({
   format_on_save = {
     -- These options will be passed to conform.format()
@@ -30,14 +40,14 @@ require("conform").setup({
     -- have other formatters configured.
     ["_"] = { "trim_whitespace" },
   },
-  -- extra-exe overrides: absolute paths so Neovim finds them regardless of $PATH
+  -- extra-exe overrides: Homebrew paths on macOS; go-installed tools in ~/git/bin on all systems
   formatters = {
-    alejandra = { command = "/opt/homebrew/bin/alejandra", args = { "--quiet", "-" } },
-    biome = { command = "/opt/homebrew/bin/biome" },
+    alejandra = { command = system_tool("alejandra"), args = { "--quiet", "-" } },
+    biome = { command = system_tool("biome") },
     d2 = { command = vim.uv.os_homedir() .. "/git/bin/d2" },
     gofumpt = { command = vim.uv.os_homedir() .. "/git/bin/gofumpt" },
-    ruff = { command = "/opt/homebrew/bin/ruff" },
-    stylua = { command = "/opt/homebrew/bin/stylua" },
-    taplo = { command = "/opt/homebrew/bin/taplo" },
+    ruff = { command = system_tool("ruff") },
+    stylua = { command = system_tool("stylua") },
+    taplo = { command = system_tool("taplo") },
   },
 })
