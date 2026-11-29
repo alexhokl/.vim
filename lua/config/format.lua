@@ -34,7 +34,7 @@ require("conform").setup({
   formatters = {
     alejandra = { command = "/opt/homebrew/bin/alejandra", args = { "--quiet", "-" } },
     biome = { command = "/opt/homebrew/bin/biome" },
-    d2 = { command = "/opt/homebrew/bin/d2" },
+    d2 = { command = vim.uv.os_homedir() .. "/git/bin/d2" },
     gofumpt = { command = vim.uv.os_homedir() .. "/git/bin/gofumpt" },
     ruff = { command = "/opt/homebrew/bin/ruff" },
     stylua = { command = "/opt/homebrew/bin/stylua" },
