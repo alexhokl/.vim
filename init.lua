@@ -2,6 +2,10 @@
 vim.g.mapleader = ","
 vim.g.maplocalleader = ","
 
+-- oil.nvim is the only directory browser; turn off the built-in dir.lua
+-- (Neovim 0.13+). netrw is disabled in the lazy.nvim options below.
+vim.g.loaded_nvim_dir_plugin = 1
+
 -- Load core settings and mappings
 require("config.options") -- vim options (replaces vim-sensible defaults)
 require("config.keymaps") -- global keymaps (replaces old mappings)
