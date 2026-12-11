@@ -111,7 +111,7 @@ All Lua in this repo follows these conventions (enforced by `stylua`).
 | Module-level    | `snake_case`  | `local git_worktree`           |
 | Functions       | `snake_case`  | `local function toggle_rn()`   |
 | Files           | `snake_case`  | `file_explorer.lua`            |
-| Neovim globals  | `vim.*` API   | `vim.opt`, `vim.keymap.set`    |
+| Neovim globals  | `vim.*` API   | `vim.o`, `vim.keymap.set`      |
 | Augroup names   | `snake_case`  | `"baby_yosh_autocmds"`         |
 
 Avoid single-letter names except for loop indices (`i`, `k`, `v`) and the
@@ -251,7 +251,12 @@ Dependabot keeps GitHub Actions versions updated (`.github/dependabot.yml`).
 
 - Do not add `lazy = false` without a `priority` value if it could conflict with
   the colorscheme load order.
-- Do not use `vim.cmd` where a Lua API equivalent exists (`vim.opt`, `vim.keymap.set`, etc.).
+- Do not use `vim.cmd` where a Lua API equivalent exists (`vim.o`, `vim.keymap.set`, etc.).
+- Set options with `vim.o` / `vim.bo` / `vim.wo` (Neovim 0.13+ accepts table
+  values for list, map and flag options); keep `vim.opt` only for
+  `:append()` / `:prepend()` / `:remove()`. Assign Lua functions to "func"
+  and "expr" options (`foldexpr`, `indentexpr`, `operatorfunc`, ...) rather
+  than `v:lua` strings.
 - Do not hardcode absolute paths; use `vim.fn.stdpath("data")` etc.
 - Do not leave dead code or commented-out plugin specs without a comment explaining why.
 - Do not use `print()` for user-facing output; use `vim.notify()`.

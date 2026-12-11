@@ -115,8 +115,7 @@ end
 
 -- toggle relative number
 local toggle_relative_number = function()
-	-- get() is required as relativenumber is a table
-	vim.opt.relativenumber = not vim.opt.relativenumber:get()
+	vim.o.relativenumber = not vim.o.relativenumber
 end
 map("n", "<leader>rn", toggle_relative_number, "Toggle relative number")
 

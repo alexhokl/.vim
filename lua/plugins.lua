@@ -653,7 +653,9 @@ return {
 						return
 					end
 					-- indentation (nvim-treesitter provides indentexpr)
-					vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+					vim.bo.indentexpr = function()
+						return require("nvim-treesitter").indentexpr()
+					end
 				end,
 			})
 		end,
