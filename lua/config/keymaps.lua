@@ -13,9 +13,14 @@ end
 map("n", "<C-x>", ":bnext<CR>", "Next buffer") -- Ctrl-X: switch to next buffer
 map("n", "<C-z>", ":bprevious<CR>", "Previous buffer") -- Ctrl-Z: switch to previous buffer (repurposed, was suspend)
 
--- Multiple cursors (vim-visual-multi) will use <C-n> by default:
--- In normal mode <C-n> starts adding a cursor at current word, in visual it adds another selection.
--- We ensure <C-n> is not mapped to anything else, so no explicit mapping needed here (plugin handles it).
+-- Multiple cursors are built in (Neovim 0.13+, :h multicursor): Q toggles a
+-- cursor, zq* adds one per match of the word, {Visual}Q one per line, ]C/[C
+-- jump between cursors, gQ restores them and <C-l> (below) clears them.
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<C-d>", function()
+	vim.cmd("normal! 1Q") -- force-add a cursor at the current position
+	vim.cmd("normal! *") -- move the primary cursor to the next match
+end, "Add cursor and jump to next match of word")
 
 -- Telescope find/grep mappings (these will trigger lazy-loading of Telescope)
 -- (Defined in plugin config via lazy keys, see plugins.lua)
@@ -50,7 +55,14 @@ end, "Hide search highlights")
 map("n", "<C-h>", "<C-w>h", "Jump to window on the left")
 map("n", "<C-j>", "<C-w>j", "Jump to window below")
 map("n", "<C-k>", "<C-w>k", "Jump to window above")
-map("n", "<C-l>", "<C-w>l", "Jump to window on the right")
+map("n", "<C-l>", function()
+	-- keep the builtin CTRL-L role of ending a multicursor session
+	if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
+		vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+	else
+		vim.cmd.wincmd("l")
+	end
+end, "Clear multicursors, or jump to window on the right")
 
 -- keys to resize splits
 map("n", "<leader><Up>", "<CMD>resize +5<CR>", "Increase vertical size by 5")

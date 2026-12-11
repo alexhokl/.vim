@@ -36,17 +36,12 @@ return {
       })
 
       local map = function(lhs, rhs, desc)
-        vim.keymap.set("n", lhs, rhs, { desc = desc, noremap = true, silent = true, expr = true })
+        vim.keymap.set("n", lhs, rhs, { desc = desc, noremap = true, silent = true })
       end
 
-      map("vj", function()
-        vim.opt.opfunc = "v:lua.STSSwapCurrentNodeNextNormal_Dot"
-        return "g@l"
-      end, "Swap key with its value (treesitter)")
-      map("vk", function()
-        vim.opt.opfunc = "v:lua.STSSwapCurrentNodePrevNormal_Dot"
-        return "g@l"
-      end, "Swap value with its key (treesitter)")
+      -- "." repeats these through semantic repeat (lua/config/repeat.lua)
+      map("vj", "<cmd>STSSwapCurrentNodeNextNormal<cr>", "Swap key with its value (treesitter)")
+      map("vk", "<cmd>STSSwapCurrentNodePrevNormal<cr>", "Swap value with its key (treesitter)")
     end,
     keys = {
       -- Visual Selection from Normal Mode

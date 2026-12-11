@@ -6,6 +6,7 @@ vim.g.maplocalleader = ","
 require("config.options") -- vim options (replaces vim-sensible defaults)
 require("config.keymaps") -- global keymaps (replaces old mappings)
 require("config.autocmds") -- autocmds (replaces old autocommands)
+require("config.repeat") -- semantic "." repeat built on CmdAtom
 require("config.filetypes") -- filetype settings (replaces old filetype settings)
 
 --- Fetch plugins over HTTPS, bypassing the global SSH insteadOf ------------
