@@ -41,9 +41,6 @@ map({ "n", "v" }, "<Right>", "<NOP>", "no-op")
 map({ "n", "i" }, "<PageUp>", "<NOP>", "no-op")
 map({ "n", "i" }, "<PageDown>", "<NOP>", "no-op")
 
--- disable Q for ex-mode
-map("n", "Q", "<NOP>", "no-op")
-
 -- hide highlighted search results
 map("n", "<leader><space>", function()
 	vim.cmd("nohlsearch")
