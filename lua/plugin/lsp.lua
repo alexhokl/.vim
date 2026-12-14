@@ -4,6 +4,8 @@ return {
 		"mason-org/mason.nvim",
 		opts = {
 			registries = {
+				-- local overrides first, see lua/mason_overrides/init.lua
+				"lua:mason_overrides",
 				"github:mason-org/mason-registry",
 				"github:Crashdummyy/mason-registry",
 			},
